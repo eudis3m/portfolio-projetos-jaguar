@@ -1,0 +1,9 @@
+connect
+
+/subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql,driver-module-name=org.postgresql,driver-xa-datasource-class-name=org.postgresql.xa.PGXADataSource)
+
+/subsystem=datasources/data-source=PortfolioDS:add(jndi-name=java:jboss/datasources/PortfolioDS,driver-name=postgresql,connection-url=jdbc:postgresql://localhost:5432/portfolio,user-name=portfolio,password=portfolio,min-pool-size=2,max-pool-size=20,use-java-context=true)
+
+/subsystem=datasources/data-source=PortfolioDS:enable
+
+/subsystem=datasources/data-source=PortfolioDS:test-connection-in-pool
